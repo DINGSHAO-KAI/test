@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>編輯消費紀錄</title>
+    <script>
+        function toggleOtherInput(selectObj) {
+            const otherInput = document.getElementById("otherCategory");
+            if (selectObj.value === "其他") {
+                otherInput.style.display = "inline";
+                otherInput.required = true;
+            } else {
+                otherInput.style.display = "none";
+                otherInput.required = false;
+                otherInput.value = "";
+            }
+        }
+
+        window.onload = function() {
+            const categorySelect = document.getElementById("categorySelect");
+            toggleOtherInput(categorySelect);
+        }
+    </script>
+</head>
+<body>
+    <h1>編輯消費紀錄</h1>
+
+    <form method="POST">
+        金額：<input type="number" name="amount" step="0.01" value="{{ expense.amount }}" required><br><br>
+
+        分類：
+        <select name="category" id="categorySelect" onchange="toggleOtherInput(this)" required>
+            {% for c in categories %}
+            <option value="{{ c }}" {% if expense.category == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+            {% if expense.category not in categories %}
+            <option value="其他" selected>其他</option>
+            {% endif %}
+        </select>
+        <input type="text" id="otherCategory" name="otherCategory" placeholder="請輸入其他分類"
+               value="{% if expense.category not in categories %}{{ expense.category }}{% endif %}" style="display:none;"><br><br>
+
+        備註：<input type="text" name="note" value="{{ expense.note }}"><br><br>
+
+        日期：<input type="date" name="date" value="{{ expense.date }}" required><br><br>
+
+        <button type="submit">更新</button>
+    </form>
+
+    <a href="/">回首頁</a>
+</body>
+</html>

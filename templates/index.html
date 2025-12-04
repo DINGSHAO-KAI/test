@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>每日消費紀錄</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        h1, h3 {
+            color: #333;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            margin-right: 10px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 16px;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f1f3f5;
+        }
+        tr:hover {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <h1>每日消費紀錄</h1>
+
+    <a href="/add">新增消費</a>
+    <a href="/chart">分類圓餅圖</a>
+
+    <h3>平均每日支出：{{ avg | round(2) }} 元</h3>
+
+    <table>
+        <tr>
+            <th>日期</th>
+            <th>金額</th>
+            <th>分類</th>
+            <th>備註</th>
+            <th>操作</th>
+        </tr>
+
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e.date }}</td>
+            <td>{{ e.amount }}</td>
+            <td>{{ e.category }}</td>
+            <td>{{ e.note }}</td>
+            <td>
+                <a href="/edit/{{ e.id }}">編輯</a> |
+                <a href="/delete/{{ e.id }}" onclick="return confirm('確定要刪除這筆紀錄嗎？');">刪除</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
+
